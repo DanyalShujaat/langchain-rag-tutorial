@@ -1,47 +1,27 @@
-# Langchain RAG Tutorial
+# LangChain RAG Tutorial
+
+A learning fork of [Pixegami's LangChain RAG tutorial](https://github.com/pixegami/langchain-rag-tutorial). The example indexes Markdown chapters from *Alice's Adventures in Wonderland* in Chroma and uses OpenAI to answer questions with passages from the book.
 
 ## Install dependencies
 
-1. Do the following before installing the dependencies found in `requirements.txt` file because of current challenges installing `onnxruntime` through `pip install onnxruntime`. 
+Use a Python virtual environment, then run:
 
-    - For MacOS users, a workaround is to first install `onnxruntime` dependency for `chromadb` using:
-
-    ```python
-     conda install onnxruntime -c conda-forge
-    ```
-    See this [thread](https://github.com/microsoft/onnxruntime/issues/11037) for additonal help if needed. 
-
-     - For Windows users, follow the guide [here](https://github.com/bycloudai/InstallVSBuildToolsWindows?tab=readme-ov-file) to install the Microsoft C++ Build Tools. Be sure to follow through to the last step to set the enviroment variable path.
-
-
-2. Now run this command to install dependenies in the `requirements.txt` file. 
-
-```python
-pip install -r requirements.txt
+```sh
+python -m pip install -r requirements.txt
+python -m pip install "unstructured[md]==0.14.4"
 ```
 
-3. Install markdown depenendies with: 
+Set `OPENAI_API_KEY` in your shell or an untracked `.env` file before running the scripts. Both indexing and querying call OpenAI.
 
-```python
-pip install "unstructured[md]"
-```
+If ONNX Runtime fails to install on macOS, see [the ONNX Runtime installation discussion](https://github.com/microsoft/onnxruntime/issues/11037) for the Conda workaround. If a Windows build asks for a C++ compiler, install the [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
 
-## Create database
+## Index the book and ask a question
 
-Create the Chroma DB.
-
-```python
+```sh
 python create_database.py
-```
-
-## Query the database
-
-Query the Chroma DB.
-
-```python
 python query_data.py "How does Alice meet the Mad Hatter?"
 ```
 
-> You'll also need to set up an OpenAI account (and set the OpenAI key in your environment variable) for this to work.
+[create_database.py](create_database.py) rebuilds the local `chroma` directory from [data/books](data/books). [query_data.py](query_data.py) retrieves matching chunks and prints the answer with source paths. [compare_embeddings.py](compare_embeddings.py) is a separate example of comparing two embeddings.
 
-Here is a step-by-step tutorial video: [RAG+Langchain Python Project: Easy AI/Chat For Your Docs](https://www.youtube.com/watch?v=tcqEUSNCn8I&ab_channel=pixegami).
+See [Pixegami's original walkthrough](https://www.youtube.com/watch?v=tcqEUSNCn8I) for the full tutorial.
